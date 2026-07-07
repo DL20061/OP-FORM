@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HM Skin & Hair Clinic - OP Form</title>
+    
+    <style>
+        /* --- உங்களுடைய முந்தைய கலர்கள் மற்றும் ஃபார்ம் ஸ்டைல்கள் --- */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .form-container {
+            background-color: #ffffff;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 600px;
+        }
+
+        /* --- லோகோ மற்றும் முகவரி பக்கத்துப் பக்கத்தில் வைப்பதற்கான CSS --- */
+        .header-section {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header-flex-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            text-align: left;
+            flex-wrap: wrap;
+        }
+
+        .clinic-logo {
+            max-width: 100px;
+            height: auto;
+            border-radius: 8px;
+        }
+
+        .clinic-address-details {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .doctor-name {
+            font-size: 14px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .clinic-main-title {
+            color: #673ab7; /* உங்களுடைய பர்பிள் கலர் */
+            font-size: 20px;
+            margin: 5px 0 2px 0;
+            letter-spacing: 0.5px;
+            font-weight: bold;
+        }
+
+        .clinic-address {
+            font-size: 13px;
+            color: #666;
+            margin: 0;
+            line-height: 1.4;
+        }
+
+        .header-divider {
+            border: 0;
+            height: 1px;
+            background: #ddd;
+            margin: 15px 0 10px 0;
+        }
+
+        .sub-title {
+            color: #ff9800; /* உங்களுடைய ஆரஞ்சு கலர் */
+            font-weight: bold;
+            margin: 0;
+            font-size: 18px;
+            text-transform: uppercase;
+        }
+
+        /* --- ஃபார்ம் இன்புட் ஸ்டைல்கள் --- */
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        select, input[type="text"], input[type="tel"], textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 16px;
+        }
+
+        /* UPI பேமெண்ட் பட்டன் ஸ்டைல் */
+        .pay-btn {
+            background: linear-gradient(90deg, #4CAF50 0%, #2E7D32 100%);
+            color: white;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 18px;
+            font-weight: bold;
+            text-align: center;
+            text-decoration: none;
+            display: block;
+            box-sizing: border-box;
+            margin-bottom: 15px;
+        }
+
+        .submit-btn {
+            background: linear-gradient(90deg, #673ab7 0%, #512da8 100%);
+            color: white;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .fee-info {
+            background-color: #f1f8e9;
+            border-left: 5px solid #4CAF50;
+            padding: 12px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+            font-weight: bold;
+            color: #2E7D32;
+        }
+
+        /* வெல்கம் ஸ்கிரீன் அனிமேஷன் CSS */
+        #welcome-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background-color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. வெல்கம் அனிமேஷன் பகுதி (3 வினாடிகள் ஓடும்) -->
+    <div id="welcome-screen">
+        <script src="https://unpkg.com/@dotlottie/player-component@2.7.12/dist/dotlottie-player.mjs" type="module"></script>
+        <dotlottie-player src="https://lottie.host/08d19d39-6a7c-4d67-a813-32ccf3db15bd/0w1E9SQWSA.lottie" background="transparent" speed="1" style="width: 300px; height: 300px;" loop autoplay></dotlottie-player>
+        <h2 style="color: #673ab7; margin-top: 20px;">வணக்கம்! வருக வருக...</h2>
+    </div>
+
+    <!-- 2. உங்களுடைய மெயின் ஃபார்ம் பகுதி -->
+    <div class="form-container" id="main-form" style="display: none;">
+        
+        <div class="header-section">
+            <div class="header-flex-container">
+                <img src="logo.jpeg" alt="HM Clinic Logo" class="clinic-logo">
+                <div class="clinic-address-details">
+                    <span class="doctor-name">Dr.B.Arun kumar MD(DVL)</span>
+                    <span class="doctor-name">Dr.N.M.Saranya MBBS</span>
+                    <h2 class="clinic-main-title">HM SKIN & HAIR CLINIC</h2>
+                    <p class="clinic-address">Mummoorthy nagar bus stop, PN Road , Tirupur - 641602</p>
+                </div>
+            </div>
+            <hr class="header-divider">
+            <p class="sub-title">OP Form</p>
+        </div>
+
+        <div class="fee-info">
+            Consultation Fee: ₹300 | UPI ID: hmskinhairclinic7@okaxis
+        </div>
+
+        <!-- Formspree மூலம் உங்கள் மின்னஞ்சலுக்கு (Email) விவரங்கள் நேரடியாக அனுப்பப்படும் -->
+        <form action="https://formspree.io/f/hmskinandhairclinic@gmail.com" method="POST">
+            
+            <div class="input-group">
+                <label>வருகை வகை (Visit Type)</label>
+                <select name="Visit Type">
+                    <option value="New Visit">புதிய வருகை (New Visit)</option>
+                    <option value="Review">மறுபரிசீலனை (Review)</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label>நோயாளி பெயர் (Patient Name)</label>
+                <input type="text" name="Patient Name" placeholder="உங்கள் பெயரை உள்ளிடவும்" required>
+            </div>
+
+            <div class="input-group">
+                <label>வயது / பாலினம் (Age / Gender)</label>
+                <input type="text" name="Age and Gender" placeholder="உதாரணம்: 25 / Male" required>
+            </div>
+
+            <div class="input-group">
+                <label>தொலைபேசி எண் (Phone Number)</label>
+                <input type="tel" name="Phone Number" placeholder="9876543210" required>
+            </div>
+
+            <div class="input-group">
+                <label>ஊர் / முகவரி (City / Address)</label>
+                <textarea name="Address" rows="3" placeholder="உங்கள் முகவரியை இங்கே எழுதவும்" required></textarea>
+            </div>
+
+            <div class="input-group">
+                <label>கட்டணம் செலுத்தவும் (Pay via UPI)</label>
+                <!-- மொபைலில் கிளிக் செய்தால் நேராக GPay/PhonePe ஆப்ஸிற்கு கொண்டு செல்லும் லிங்க் -->
+                <a href="upi://pay?pa=hmskinhairclinic7@okaxis&pn=HM%20SKIN%20AND%20HAIR%20CLINIC&am=300&cu=INR" class="pay-btn">
+                    ₹300 ஆன்லைனில் செலுத்த கிளிக் செய்யவும்
+                </a>
+            </div>
+
+            <!-- மின்னஞ்சலில் கட்டண விவரம் சரியாகத் தெரிவதற்காக ஒரு மறைமுக இன்புட் (Hidden Input) -->
+            <input type="hidden" name="Fee Status" value="₹300 (UPI Payment Initiated)">
+
+            <div class="input-group">
+                <label>பணம் செலுத்திய பின் சப்மிட் செய்யவும்:</label>
+                <input type="submit" class="submit-btn" value="விவரங்களைச் சமர்ப்பி (Submit)">
+            </div>
+        </form>
+    </div>
+
+    <!-- 3. டைமர் அனிமேஷன் ஜாவாஸ்கிரிப்ட் -->
+    <script>
+        // 3 வினாடி கழித்து ஃபார்மை காட்டும் வசதி
+        window.addEventListener('DOMContentLoaded', () => {
+            setTimeout(() => {
+                const welcomeScreen = document.getElementById('welcome-screen');
+                const mainForm = document.getElementById('main-form');
+                
+                welcomeScreen.style.opacity = '0';
+                
+                setTimeout(() => {
+                    welcomeScreen.style.display = 'none';
+                    mainForm.style.display = 'block';
+                }, 500);
+            }, 3000); // 3000 மில்லிசெகண்ட்ஸ் = 3 வினாடிகள்
+        });
+    </script>
+
+</body>
+</html>
